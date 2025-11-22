@@ -25,3 +25,7 @@ config/credentials/*.key
 .secret
 .DS_Store
 
+
+# Ignore key files for decrypting credentials and more.
+/config/*.key
+
