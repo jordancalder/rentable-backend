@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_11_22_154505) do
+ActiveRecord::Schema[8.1].define(version: 2025_11_22_174500) do
   create_table "properties", force: :cascade do |t|
     t.string "address"
     t.datetime "created_at", null: false
@@ -19,4 +19,17 @@ ActiveRecord::Schema[8.1].define(version: 2025_11_22_154505) do
     t.string "website_url"
     t.integer "year_built"
   end
+
+  create_table "units", force: :cascade do |t|
+    t.integer "bathroom_count"
+    t.integer "bedroom_count"
+    t.datetime "created_at", null: false
+    t.integer "property_id", null: false
+    t.string "unit_name"
+    t.integer "unit_size"
+    t.datetime "updated_at", null: false
+    t.index ["property_id"], name: "index_units_on_property_id"
+  end
+
+  add_foreign_key "units", "properties"
 end
