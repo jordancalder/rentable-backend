@@ -7,3 +7,13 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+30.times do
+  Property.find_or_create_by!(
+    name: Faker::Company.name + " " + ["Apartments", "Towers", "Condominiums", "Residences", "Estates", "Villas", "Plaza", "Commons", "Heights", "Manor"].sample
+  ) do |property|
+    property.address = Faker::Address.full_address
+    property.year_built = rand(2010..2023)
+    property.website_url = Faker::Internet.url
+  end
+end
